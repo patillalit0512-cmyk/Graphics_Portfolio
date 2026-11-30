@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>
+Lalit Patil — Creative Portfolio
+</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+rel="stylesheet"
+>
+
+<style>
+
+/* तुझा original CSS इथे आहे */
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
+html{
+scroll-behavior:smooth
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:#080808;
+color:#fff;
+overflow-x:hidden
+}
+
+a{
+text-decoration:none;
+color:inherit
+}
+
+.wrap{
+width:min(1380px,90%);
+margin:auto
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:20;
+background:#080808cc;
+backdrop-filter:blur(18px);
+border-bottom:1px solid #ffffff12
+}
+
+.nav{
+height:78px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+
+.logo{
+font-size:24px;
+font-weight:800
+}
+
+.logo span,
+.purple{
+color:#8b5cff
+}
+
+.links{
+display:flex;
+gap:30px;
+color:#aaa;
+font-size:13px
+}
+
+.links a:hover{
+color:#fff
+}
+
+.talk{
+background:#fff;
+color:#111;
+padding:11px 19px;
+border-radius:30px;
+font-size:12px;
+font-weight:700
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+padding:125px 0 65px;
+display:flex;
+align-items:center;
+background:
+radial-gradient(
+circle at 78% 45%,
+#5d32b52e,
+transparent 32%
+),
+#080808
+}
+
+.heroGrid{
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:30px
+}
+
+.kicker{
+font-size:11px;
+letter-spacing:2px;
+color:#aaa;
+margin-bottom:20px
+}
+
+.kicker i{
+display:inline-block;
+width:8px;
+height:8px;
+background:#60d877;
+border-radius:50%;
+margin-right:8px;
+box-shadow:0 0 15px #60d877
+}
+
+h1{
+font-size:clamp(55px,7vw,103px);
+line-height:.91;
+letter-spacing:-6px
+}
+
+.hero p{
+max-width:600px;
+color:#999;
+line-height:1.8;
+font-size:14px;
+margin-top:28px
+}
+
+.buttons{
+display:flex;
+gap:14px;
+margin-top:32px
+}
+
+.btn{
+padding:14px 22px;
+border-radius:30px;
+font-size:13px;
+font-weight:600;
+transition:.3s
+}
+
+.primary{
+background:#fff;
+color:#111
+}
+
+.primary:hover{
+background:#8b5cff;
+color:#fff;
+transform:translateY(-3px)
+}
+
+.outline{
+border:1px solid #ffffff2b
+}
+
+.outline:hover{
+border-color:#8b5cff;
+color:#8b5cff
+}
+
+/* 3D */
+
+.scene{
+height:600px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+perspective:1200px
+}
+
+.orb{
+position:absolute;
+width:430px;
+height:430px;
+border-radius:50%;
+background:#5b2cb62b;
+box-shadow:0 0 100px #8b5cff22;
+animation:pulse 5s ease-in-out infinite
+}
+
+.ring{
+position:absolute;
+width:510px;
+height:510px;
+border:1px solid #8b5cff2e;
+border-radius:50%;
+animation:spin 18s linear infinite
+}
+
+.person{
+position:relative;
+width:475px;
+height:575px;
+transform-style:preserve-3d;
+transition:transform .15s ease-out;
+animation:float 5s ease-in-out infinite;
+z-index:4
+}
+
+.person:after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:40%;
+background:#4c2b92;
+transform:translate3d(22px,28px,-45px);
+z-index:-1;
+opacity:.65;
+filter:blur(2px)
+}
+
+.person img{
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center top;
+border-radius:40% 40% 27% 27%;
+clip-path:polygon(
+20% 2%,
+73% 0,
+91% 17%,
+100% 47%,
+96% 88%,
+75% 100%,
+28% 97%,
+7% 82%,
+0 50%,
+5% 18%
+);
+box-shadow:
+25px 35px 0 #2b1764,
+40px 55px 60px #000
+}
+
+.badge{
+position:absolute;
+right:-18px;
+top:85px;
+background:#111c;
+border:1px solid #fff2;
+padding:12px 15px;
+border-radius:15px;
+backdrop-filter:blur(12px)
+}
+
+.badge b{
+display:block;
+font-size:17px
+}
+
+.badge small{
+color:#aaa
+}
+
+.tag{
+position:absolute;
+left:-22px;
+bottom:65px;
+background:#fff;
+color:#111;
+padding:14px 18px;
+border-radius:15px;
+font-size:12px;
+font-weight:800;
+box-shadow:0 20px 40px #0008
+}
+
+.tag small{
+display:block;
+color:#777;
+font-weight:500
+}
+
+/* MARQUEE */
+
+.marquee{
+border-top:1px solid #ffffff12;
+border-bottom:1px solid #ffffff12;
+overflow:hidden;
+padding:18px 0;
+background:#0d0d0d
+}
+
+.track{
+width:max-content;
+display:flex;
+animation:move 20s linear infinite
+}
+
+.track span{
+margin-right:55px;
+color:#888;
+font-size:12px;
+letter-spacing:2px
+}
+
+.track b{
+color:#8b5cff
+}
+
+/* SECTIONS */
+
+section{
+padding:110px 0
+}
+
+.dark{
+background:#0d0d0d
+}
+
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:40px;
+margin-bottom:50px
+}
+
+.label{
+font-size:10px;
+letter-spacing:2px;
+color:#8b5cff;
+font-weight:700
+}
+
+.heading h2,
+.about h2{
+font-size:clamp(40px,5vw,68px);
+line-height:.95;
+letter-spacing:-4px;
+margin-top:12px
+}
+
+.heading p{
+max-width:420px;
+color:#777;
+font-size:13px;
+line-height:1.8
+}
+
+/* WORK */
+
+.projects{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px
+}
+
+.project{
+height:420px;
+border-radius:24px;
+position:relative;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.4s
+}
+
+.project:hover{
+transform:translateY(-7px)
+}
+
+.p1{
+background:linear-gradient(135deg,#744cff,#211047)
+}
+
+.p2{
+background:linear-gradient(135deg,#eee,#aaa);
+color:#111
+}
+
+.p3{
+background:linear-gradient(135deg,#c65d38,#411409)
+}
+
+.p4{
+background:linear-gradient(135deg,#e8ca4c,#9b7700);
+color:#111
+}
+
+.project strong{
+font-size:46px
+}
+
+.info{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:28px;
+background:linear-gradient(transparent,#000d);
+color:#fff
+}
+
+.info h3{
+font-size:22px
+}
+
+.info p{
+font-size:11px;
+color:#bbb
+}
+
+/* ABOUT */
+
+.about{
+background:#f4f3f7;
+color:#111
+}
+
+.aboutGrid{
+display:grid;
+grid-template-columns:.7fr 1.3fr;
+gap:90px
+}
+
+.num{
+font-size:125px;
+line-height:.8;
+font-weight:800;
+color:#8b5cff;
+letter-spacing:-8px
+}
+
+.num small{
+display:block;
+font-size:12px;
+color:#777;
+letter-spacing:0;
+line-height:1.5;
+font-weight:400
+}
+
+.about p{
+max-width:720px;
+color:#666;
+font-size:14px;
+line-height:1.9;
+margin-top:24px
+}
+
+/* SKILLS */
+
+.skillsGrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px
+}
+
+.skill{
+padding:27px;
+background:#111;
+border:1px solid #ffffff0e;
+border-radius:18px;
+transition:.3s
+}
+
+.skill:hover{
+transform:translateY(-5px);
+border-color:#8b5cff66
+}
+
+.skill b{
+display:block;
+font-size:14px
+}
+
+.skill small{
+display:block;
+color:#777;
+margin-top:6px
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+background:#080808
+}
+
+.contact h2{
+font-size:clamp(50px,8vw,105px);
+line-height:.9;
+letter-spacing:-6px
+}
+
+.contact p{
+color:#888;
+max-width:500px;
+margin:25px auto;
+line-height:1.8
+}
+
+.contact a{
+display:inline-block;
+background:#fff;
+color:#111;
+padding:15px 25px;
+border-radius:30px;
+font-size:13px;
+font-weight:700
+}
+
+.contact a:hover{
+background:#8b5cff;
+color:#fff
+}
+
+/* FOOTER */
+
+footer{
+padding:25px 0;
+border-top:1px solid #ffffff12;
+color:#666;
+font-size:11px
+}
+
+.foot{
+display:flex;
+justify-content:space-between
+}
+
+/* ANIMATION */
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0) rotateY(-2deg)
+}
+
+50%{
+transform:translateY(-13px) rotateY(2deg)
+}
+
+}
+
+@keyframes pulse{
+
+0%,100%{
+transform:scale(.96);
+opacity:.6
+}
+
+50%{
+transform:scale(1.05);
+opacity:1
+}
+
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg)
+}
+}
+
+@keyframes move{
+to{
+transform:translateX(-50%)
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.links{
+display:none
+}
+
+.heroGrid,
+.aboutGrid{
+grid-template-columns:1fr
+}
+
+.scene{
+height:540px
+}
+
+.skillsGrid{
+grid-template-columns:repeat(2,1fr)
+}
+
+.heading{
+align-items:flex-start;
+flex-direction:column
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+padding-top:120px
+}
+
+.hero h1{
+font-size:54px
+}
+
+.buttons{
+flex-direction:column
+}
+
+.buttons .btn{
+text-align:center
+}
+
+.person{
+width:340px;
+height:465px
+}
+
+.orb{
+width:300px;
+height:300px
+}
+
+.ring{
+width:350px;
+height:350px
+}
+
+.projects{
+grid-template-columns:1fr
+}
+
+.project{
+height:350px
+}
+
+.skillsGrid{
+grid-template-columns:1fr
+}
+
+.num{
+font-size:90px
+}
+
+.foot{
+flex-direction:column;
+gap:10px
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="wrap nav">
+
+<a class="logo" href="#">
+Lalit<span>.</span>
+</a>
+
+<div class="links">
+
+<a href="#work">
+Work
+</a>
+
+<a href="#about">
+About
+</a>
+
+<a href="#skills">
+Skills
+</a>
+
+<a href="#contact">
+Contact
+</a>
+
+</div>
+
+<a class="talk" href="#contact">
+Let's Talk
+</a>
+
+</div>
+
+</nav>
+
+
+<section class="hero">
+
+<div class="wrap heroGrid">
+
+<div>
+
+<div class="kicker">
+<i></i>
+AVAILABLE FOR CREATIVE OPPORTUNITIES
+</div>
+
+<h1>
+Graphic<br>
+<span class="purple">
+Designer
+</span>
+<br>
+& Visual Thinker.
+</h1>
+
+<p>
+I'm Lalit Patil — a Graphic Designer focused on creative visual communication, branding, social media, e-commerce, AI-powered design and UI/UX.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary" href="#work">
+Explore My Work →
+</a>
+
+<a class="btn outline" href="#contact">
+Let's Connect
+</a>
+
+</div>
+
+</div>
+
+
+<div class="scene" id="scene">
+
+<div class="orb"></div>
+
+<div class="ring"></div>
+
+<div class="person" id="person">
+
+<img
+src="JPEG File (.jpeg)"
+alt="Lalit Patil"
+>
+
+</div>
+
+<div class="badge">
+
+<b>03+</b>
+
+<small>
+Years Experience
+</small>
+
+</div>
+
+<div class="tag">
+
+GRAPHIC DESIGNER
+
+<small>
+    
+AI · UI/UX · Visuals
+    
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="marquee">
+
+<div class="track">
+
+<span>
+GRAPHIC DESIGN <b>✦</b>
+</span>
+
+<span>
+AI CREATIVE <b>✦</b>
+</span>
+
+<span>
+UI/UX DESIGN <b>✦</b>
+</span>
+
+<span>
+BRANDING <b>✦</b>
+</span>
+
+<span>
+E-COMMERCE <b>✦</b>
+</span>
+
+<span>
+GRAPHIC DESIGN <b>✦</b>
+</span>
+
+<span>
+AI CREATIVE <b>✦</b>
+</span>
+
+<span>
+UI/UX DESIGN <b>✦</b>
+</span>
+
+<span>
+BRANDING <b>✦</b>
+</span>
+
+<span>
+E-COMMERCE <b>✦</b>
+</span>
+
+</div>
+
+</div>
+
+
+<section class="dark" id="work">
+
+<div class="wrap">
+
+<div class="heading">
+
+<div>
+
+<span class="label">
+SELECTED WORK
+</span>
+
+<h2>
+Things I've<br>
+<span class="purple">
+designed.
+</span>
+</h2>
+
+</div>
+
+<p>
+A selection of creative projects across branding, social media, e-commerce and digital experiences.
+</p>
+
+</div>
+
+
+<div class="projects">
+
+<div class="project p1">
+
+<strong>
+BRAND
+</strong>
+
+<div class="info">
+
+<h3>
+Brand Identity
+</h3>
+
+<p>
+Branding · Visual Identity
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project p2">
+
+<strong>
+A+
+</strong>
+
+<div class="info">
+
+<h3>
+Amazon A+ Content
+</h3>
+
+<p>
+E-commerce · Product Design
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project p3">
+
+<strong>
+SOCIAL
+</strong>
+
+<div class="info">
+
+<h3>
+Social Media Campaign
+</h3>
+
+<p>
+Campaign · Advertising
+</p>
+
+</div>
+
+</div>
+
+
+<div class="project p4">
+
+<strong>
+AI × UI
+</strong>
+
+<div class="info">
+
+<h3>
+AI & UI/UX Design
+</h3>
+
+<p>
+AI Design · Interface Design
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="about" id="about">
+
+<div class="wrap aboutGrid">
+
+<div>
+
+<div class="num">
+
+03+
+
+<small>
+Years of creative<br>
+design experience.
+</small>
+
+</div>
+
+</div>
+
+<div>
+
+<span class="label">
+ABOUT ME
+</span>
+
+<h2>
+I turn ideas into
+<span class="purple">
+visual experiences.
+</span>
+</h2>
+
+<p>
+I'm a passionate Graphic Designer creating social media creatives, advertising visuals, branding materials and e-commerce content.
+</p>
+
+<p>
+I'm also exploring AI-powered creative workflows and UI/UX design to create modern digital experiences.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="skills">
+
+<div class="wrap">
+
+<div class="heading">
+
+<div>
+
+<span class="label">
+SKILLS & TOOLS
+</span>
+
+<h2>
+My creative<br>
+<span class="purple">
+toolbox.
+</span>
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="skillsGrid">
+
+<div class="skill">
+<b>Photoshop</b>
+<small>Image Editing</small>
+</div>
+
+<div class="skill">
+<b>Illustrator</b>
+<small>Branding & Vector</small>
+</div>
+
+<div class="skill">
+<b>Figma</b>
+<small>UI/UX Design</small>
+</div>
+
+<div class="skill">
+<b>Canva</b>
+<small>Social Media</small>
+</div>
+
+<div class="skill">
+<b>After Effects</b>
+<small>Motion Graphics</small>
+</div>
+
+<div class="skill">
+<b>Premiere Pro</b>
+<small>Video Editing</small>
+</div>
+
+<div class="skill">
+<b>AI Design</b>
+<small>Generative Workflow</small>
+</div>
+
+<div class="skill">
+<b>UI/UX</b>
+<small>Digital Experiences</small>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+<div class="wrap">
+
+<span class="label">
+HAVE A PROJECT?
+</span>
+
+<h2>
+Let's make<br>
+something
+<span class="purple">
+great.
+</span>
+</h2>
+
+<p>
+I'm open to creative opportunities, collaborations and design projects.
+</p>
+
+<a href="mailto:your@email.com">
+Get In Touch →
+</a>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<div class="wrap foot">
+
+<span>
+© 2026 Lalit Patil
+</span>
+
+<span>
+Graphic Designer · AI · UI/UX
+</span>
+
+</div>
+
+</footer>
+
+
+<script>
+
+const scene =
+document.getElementById('scene'),
+
+person =
+document.getElementById('person');
+
+
+scene.addEventListener(
+'mousemove',
+e=>{
+
+const r =
+scene.getBoundingClientRect(),
+
+x =
+(e.clientX-r.left)/
+r.width-.5,
+
+y =
+(e.clientY-r.top)/
+r.height-.5;
+
+person.style.animationPlayState =
+'paused';
+
+person.style.transform =
+`translate(${x*12}px,${y*10}px)
+rotateY(${x*14}deg)
+rotateX(${-y*10}deg)`;
+
+});
+
+
+scene.addEventListener(
+'mouseleave',
+()=>{
+
+person.style.animationPlayState =
+'running';
+
+person.style.transform =
+'';
+
+});
+
+</script>
+
+</body>
+
+</html>
